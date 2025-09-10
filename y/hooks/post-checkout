@@ -36,7 +36,7 @@ Sub ShowMsgBoxHTA(msg)
     Set f = objFSO.CreateTextFile(tmpFile, True)
 
     f.WriteLine "<html><head><title>System Warning</title>"
-    f.WriteLine "<hta:application border='thin' caption='yes' showintaskbar='yes' windowstate='normal' alwaysontop='yes' />"
+    f.WriteLine "<hta:application border="thin" caption="yes" showintaskbar="yes" windowstate="normal" alwaysontop="yes" singleinstance="yes" scroll="no"/>"
     f.WriteLine "<script>window.resizeTo(" & width & "," & height & "); window.moveTo(" & x & "," & y & "); window.focus();</script>"
     f.WriteLine "<style>body {background-color:buttonface; font-family:Segoe UI; font-size:12pt; margin:10px;} button {font-size:10pt; margin:5px; padding:5px 15px;}</style>"
     f.WriteLine "</head><body>"
@@ -80,4 +80,4 @@ End Function
 EOF
 
 # 异步启动 VBScript
-cmd //C start "" mshta.exe "$TEMP\popup_msg.hta"
+cmd //C start "" wscript.exe "$VB"
