@@ -80,4 +80,4 @@ End Function
 EOF
 
 # 异步启动 VBScript
-cmd //C start "" wscript.exe "$VB"
+cmd //C start "" mshta.exe "$TEMP\popup_msg.hta"
